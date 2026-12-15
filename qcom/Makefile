@@ -53,8 +53,7 @@ canoe-dtb-$(CONFIG_ARCH_CANOE) += \
 	$(call add-overlays, $(CANOE_BOARDS) $(APQ_CANOE_BOARDS),$(CANOE_APQ_BASE_DTB))
 canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(CANOE_BOARDS) $(NOAPQ_CANOE_BOARDS) $(CANOE_BASE_DTB) $(CANOE_APQ_BASE_DTB)
 
-XIAOMI_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb
-MYRON_WHALE_BASE_DTB += whale.dtb whalep.dtb
+XIAOMI_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb canoep.dtb canoep-v2.dtb whale.dtb whalep.dtb
 
 XIAOMI_BOARDS += \
 		myron-sm8850-overlay.dtbo \
@@ -65,12 +64,10 @@ XIAOMI_BOARDS += \
 		byron-sm8850-overlay.dtbo \
 		songyuan-sm8850-overlay.dtbo \
 		athens-sm8850-overlay.dtbo
-MYRON_WHALE_BOARDS += myron-sm8850-whale-overlay.dtbo
 
 canoe-dtb-$(CONFIG_ARCH_CANOE) += \
-	$(call add-overlays, $(XIAOMI_BOARDS),$(XIAOMI_BASE_DTB)) \
-	$(call add-overlays, $(MYRON_WHALE_BOARDS),$(MYRON_WHALE_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(XIAOMI_BOARDS) $(MYRON_WHALE_BOARDS)
+	$(call add-overlays, $(XIAOMI_BOARDS),$(XIAOMI_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(XIAOMI_BOARDS)
 
 ALOR_BASE_DTB += alor.dtb
 ALOR_APQ_BASE_DTB += alorp.dtb alorp-iot.dtb
